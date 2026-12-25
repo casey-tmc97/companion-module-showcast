@@ -23,6 +23,9 @@ Control ShowCast presentation software via TCP.
 | Scheduler: Stop | Stop the scheduler |
 | Output: Blank | Blank a specific output |
 | Output: Unblank | Unblank a specific output |
+| Recording: Start | Start recording the output chosen in ShowCast's Timecode & Recorder settings |
+| Recording: Stop | Stop recording and finalize the file |
+| Recording: Toggle | Start recording if stopped, stop if recording |
 | Refresh State | Request a fresh state push from ShowCast |
 
 ## Feedbacks
@@ -33,6 +36,8 @@ Control ShowCast presentation software via TCP.
 | Audio Playing | Audio is currently playing |
 | Scheduler Running | The scheduler is active |
 | Output Blanked | A specific output is blanked |
+| Recording | ShowCast is recording (red) |
+| LTC Locked | ShowCast is receiving LTC timecode (green) |
 
 ## Variables
 
@@ -46,3 +51,13 @@ Control ShowCast presentation software via TCP.
 | `$(showcast:audio_track_name)` | Currently playing track name |
 | `$(showcast:audio_playing)` | Whether audio is playing (true/false) |
 | `$(showcast:scheduler_running)` | Whether the scheduler is active (true/false) |
+| `$(showcast:recording_active)` | Whether ShowCast is recording (true/false) |
+| `$(showcast:recording_elapsed)` | Length of the current recording (H:MM:SS) |
+| `$(showcast:recording_file)` | File name of the current recording |
+| `$(showcast:recording_message)` | Last recorder message, e.g. why a recording could not start |
+| `$(showcast:ltc_locked)` | Whether LTC is being received (true/false) |
+| `$(showcast:ltc_timecode)` | Incoming LTC timecode (HH:MM:SS;FF), empty when not locked |
+
+## Recording
+
+Recording and LTC need ShowCast 1.1.15 or later. Which output is recorded, the folder and the codec are set in ShowCast under **Settings → Timecode & Recorder**. For a single REC/STOP button, use the **Recording: Toggle** action with the **Recording** feedback and `$(showcast:recording_elapsed)` as the button text.
