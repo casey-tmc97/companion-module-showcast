@@ -3,6 +3,7 @@ import { ShowCastConnection } from './connection.js';
 import { getActions } from './actions.js';
 import { getFeedbacks } from './feedbacks.js';
 import { getVariableDefinitions, buildVariableValues } from './variables.js';
+import { getPresets } from './presets.js';
 class ShowCastInstance extends InstanceBase {
     state = null;
     connection = null;
@@ -62,6 +63,8 @@ class ShowCastInstance extends InstanceBase {
         });
         this.setActionDefinitions(getActions(this));
         this.setFeedbackDefinitions(getFeedbacks(this));
+        const { structure, presets } = getPresets(this.label);
+        this.setPresetDefinitions(structure, presets);
         this.connection.connect();
     }
     getConfigFields() {
