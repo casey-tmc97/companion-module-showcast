@@ -39,6 +39,12 @@ Control ShowCast presentation software via TCP.
 | Recording | ShowCast is recording (red) |
 | LTC Locked | ShowCast is receiving LTC timecode (green) |
 
+## Presets
+
+| Preset | Description |
+|--------|-------------|
+| Recording → REC / STOP | One button that starts and stops recording. Shows REC and the elapsed time, and turns red showing STOP while recording. |
+
 ## Variables
 
 | Variable | Description |
@@ -60,4 +66,4 @@ Control ShowCast presentation software via TCP.
 
 ## Recording
 
-Recording and LTC need ShowCast 1.1.15 or later. Which output is recorded, the folder and the codec are set in ShowCast under **Settings → Timecode & Recorder**. For a single REC/STOP button, use the **Recording: Toggle** action with the **Recording** feedback and `$(showcast:recording_elapsed)` as the button text.
+Recording and LTC need ShowCast 1.1.15 or later. Which output is recorded, the folder and the codec are set in ShowCast under **Settings → Timecode & Recorder**. For a single REC/STOP button, drag the **REC / STOP** preset from the **Recording** section onto a button.
