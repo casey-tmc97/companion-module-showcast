@@ -127,3 +127,11 @@ describe('getActions', () => {
     expect(dropdown.choices).toEqual([{ id: 'pl-1', label: 'Set 1' }])
   })
 })
+
+describe('getActions: recording', () => {
+  test.each(['record_start', 'record_stop', 'record_toggle'])('%s sends {type:"%s"}', async (id) => {
+    const inst = makeInstance(makeState())
+    await fireAction(inst, id)
+    expect(inst.sent[0]).toEqual({ type: id })
+  })
+})

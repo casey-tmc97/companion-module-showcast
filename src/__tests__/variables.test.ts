@@ -24,8 +24,10 @@ describe('getVariableDefinitions', () => {
       'video_track_name', 'video_playing', 'video_position', 'video_duration', 'video_remaining',
       'selected_output_name',
       'page_timer_active', 'page_timer_remaining', 'page_timer_duration',
+      'recording_active', 'recording_elapsed', 'recording_file', 'recording_message',
+      'ltc_locked', 'ltc_timecode',
     ]))
-    expect(ids).toHaveLength(19)
+    expect(ids).toHaveLength(25)
   })
 })
 
@@ -124,5 +126,39 @@ describe('buildVariableValues', () => {
     expect(vars.page_timer_active).toBe('true')
     expect(vars.page_timer_remaining).toBe('0:04')
     expect(vars.page_timer_duration).toBe('0:05')
+  })
+})
+
+describe('buildVariableValues: recording and LTC', () => {
+  test('defaults when ShowCast sends no recording/ltc (older versions)', () => {
+    const v = buildVariableValues(makeState())
+    expect(v.recording_active).toBe('false')
+    expect(v.recording_elapsed).toBe('0:00:00')
+    expect(v.recording_file).toBe('')
+    expect(v.recording_message).toBe('')
+    expect(v.ltc_locked).toBe('false')
+    expect(v.ltc_timecode).toBe('')
+  })
+
+  test('recording values while recording', () => {
+    const v = buildVariableValues(makeState({
+      recording: { active: true, elapsedMs: 3_725_400, fileName: 'LOWER THIRD_2026-12-25.mov', message: '' },
+    }))
+    expect(v.recording_active).toBe('true')
+    expect(v.recording_elapsed).toBe('1:02:05')
+    expect(v.recording_file).toBe('LOWER THIRD_2026-12-25.mov')
+  })
+
+  test('recording_message passes through errors', () => {
+    const v = buildVariableValues(makeState({
+      recording: { active: false, elapsedMs: 0, fileName: '', message: 'No output to record' },
+    }))
+    expect(v.recording_message).toBe('No output to record')
+  })
+
+  test('ltc values when locked', () => {
+    const v = buildVariableValues(makeState({ ltc: { locked: true, timecode: '10:20:30;04' } }))
+    expect(v.ltc_locked).toBe('true')
+    expect(v.ltc_timecode).toBe('10:20:30;04')
   })
 })

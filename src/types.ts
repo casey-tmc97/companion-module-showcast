@@ -42,6 +42,18 @@ export interface ShowCastPageTimer {
   durationMs: number
 }
 
+export interface ShowCastRecording {
+  active: boolean
+  elapsedMs: number
+  fileName: string
+  message: string
+}
+
+export interface ShowCastLtc {
+  locked: boolean
+  timecode: string
+}
+
 export interface ShowCastState {
   page: ShowCastPage | null
   rundown: ShowCastRundown
@@ -50,6 +62,10 @@ export interface ShowCastState {
   outputs: ShowCastOutput[]
   selectedOutputName: string
   pageTimer: ShowCastPageTimer
+  /** Sent by ShowCast 1.1.15 and later. */
+  recording?: ShowCastRecording
+  /** Sent by ShowCast 1.1.15 and later. */
+  ltc?: ShowCastLtc
 }
 
 export interface ShowCastConfig {

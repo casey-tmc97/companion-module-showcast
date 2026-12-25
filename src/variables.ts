@@ -22,6 +22,12 @@ export function getVariableDefinitions(): CompanionVariableDefinitions {
     page_timer_active:      { name: 'Page Go-To-Next Timer Active (true/false)' },
     page_timer_remaining:   { name: 'Page Go-To-Next Timer Remaining (M:SS)' },
     page_timer_duration:    { name: 'Page Go-To-Next Timer Duration (M:SS)' },
+    recording_active:       { name: 'Recording Active (true/false)' },
+    recording_elapsed:      { name: 'Recording Elapsed (H:MM:SS)' },
+    recording_file:         { name: 'Recording File Name' },
+    recording_message:      { name: 'Recording Status Message' },
+    ltc_locked:             { name: 'LTC Locked (true/false)' },
+    ltc_timecode:           { name: 'LTC Timecode (HH:MM:SS;FF, empty when not locked)' },
   }
 }
 
@@ -30,6 +36,14 @@ function fmtMs(ms: number): string {
   const m = Math.floor(totalSec / 60)
   const s = totalSec % 60
   return `${m}:${String(s).padStart(2, '0')}`
+}
+
+function fmtHms(ms: number): string {
+  const totalSec = Math.floor(ms / 1000)
+  const h = Math.floor(totalSec / 3600)
+  const m = Math.floor((totalSec % 3600) / 60)
+  const s = totalSec % 60
+  return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
 export function buildVariableValues(state: ShowCastState): CompanionVariableValues {
@@ -55,5 +69,11 @@ export function buildVariableValues(state: ShowCastState): CompanionVariableValu
     page_timer_active:      String(state.pageTimer.active),
     page_timer_remaining:   fmtMs(state.pageTimer.remainingMs),
     page_timer_duration:    fmtMs(state.pageTimer.durationMs),
+    recording_active:       String(state.recording?.active ?? false),
+    recording_elapsed:      fmtHms(state.recording?.elapsedMs ?? 0),
+    recording_file:         state.recording?.fileName ?? '',
+    recording_message:      state.recording?.message ?? '',
+    ltc_locked:             String(state.ltc?.locked ?? false),
+    ltc_timecode:           state.ltc?.timecode ?? '',
   }
 }

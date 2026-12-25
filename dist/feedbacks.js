@@ -91,6 +91,28 @@ export function getFeedbacks(instance) {
                 return output.livePage.id.toLowerCase() === pageId;
             },
         },
+        is_recording: {
+            type: 'boolean',
+            name: 'Recording',
+            description: 'Active while ShowCast is recording an output to a local file',
+            defaultStyle: {
+                bgcolor: combineRgb(200, 0, 0),
+                color: combineRgb(255, 255, 255),
+            },
+            options: [],
+            callback: () => instance.state?.recording?.active === true,
+        },
+        ltc_locked: {
+            type: 'boolean',
+            name: 'LTC Locked',
+            description: 'Active while ShowCast is receiving and decoding LTC timecode',
+            defaultStyle: {
+                bgcolor: combineRgb(0, 180, 0),
+                color: combineRgb(255, 255, 255),
+            },
+            options: [],
+            callback: () => instance.state?.ltc?.locked === true,
+        },
         output_is_blanked: {
             type: 'boolean',
             name: 'Output Blanked',

@@ -156,6 +156,27 @@ export function getActions(instance: ActionInstance): CompanionActionDefinitions
       callback: async () => instance.sendCommand({ type: 'scheduler_stop' }),
     },
 
+    record_start: {
+      name: 'Recording: Start',
+      description: 'Starts recording the output chosen in ShowCast (Settings > Timecode & Recorder) to a local file, stamped with the incoming LTC. Does nothing if already recording.',
+      options: [],
+      callback: async () => instance.sendCommand({ type: 'record_start' }),
+    },
+
+    record_stop: {
+      name: 'Recording: Stop',
+      description: 'Stops the current recording and finalizes the file. Does nothing if not recording.',
+      options: [],
+      callback: async () => instance.sendCommand({ type: 'record_stop' }),
+    },
+
+    record_toggle: {
+      name: 'Recording: Toggle',
+      description: 'Starts recording if stopped, stops it if recording. Pair with the Recording feedback for a single REC/STOP button.',
+      options: [],
+      callback: async () => instance.sendCommand({ type: 'record_toggle' }),
+    },
+
     get_state: {
       name: 'Refresh State',
       description: 'Manually requests a fresh state snapshot from ShowCast. State is normally pushed automatically — use this as a diagnostic fallback if variables or feedbacks appear stale.',

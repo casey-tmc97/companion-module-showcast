@@ -146,3 +146,28 @@ describe('getFeedbacks', () => {
     expect(evalFeedback(getFeedbacks(makeInstance(null)), 'page_live_on_output', { outputId: 'out-1', pageId: 'abc-123' })).toBe(false)
   })
 })
+
+describe('getFeedbacks: recording and LTC', () => {
+  test('is_recording: true while recording', () => {
+    const state = makeState({ recording: { active: true, elapsedMs: 1000, fileName: 'a.mov', message: '' } })
+    expect(evalFeedback(getFeedbacks(makeInstance(state)), 'is_recording')).toBe(true)
+  })
+
+  test('is_recording: false when stopped', () => {
+    const state = makeState({ recording: { active: false, elapsedMs: 0, fileName: '', message: '' } })
+    expect(evalFeedback(getFeedbacks(makeInstance(state)), 'is_recording')).toBe(false)
+  })
+
+  test('is_recording: false when ShowCast sends no recording state', () => {
+    expect(evalFeedback(getFeedbacks(makeInstance(makeState())), 'is_recording')).toBe(false)
+    expect(evalFeedback(getFeedbacks(makeInstance(null)), 'is_recording')).toBe(false)
+  })
+
+  test('ltc_locked: follows ltc.locked', () => {
+    const locked = makeState({ ltc: { locked: true, timecode: '01:00:00;00' } })
+    const unlocked = makeState({ ltc: { locked: false, timecode: '' } })
+    expect(evalFeedback(getFeedbacks(makeInstance(locked)), 'ltc_locked')).toBe(true)
+    expect(evalFeedback(getFeedbacks(makeInstance(unlocked)), 'ltc_locked')).toBe(false)
+    expect(evalFeedback(getFeedbacks(makeInstance(makeState())), 'ltc_locked')).toBe(false)
+  })
+})
